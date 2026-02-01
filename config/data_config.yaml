@@ -1,0 +1,33 @@
+data:
+  raw_path: "data/raw/construction_projects_delay_data.csv"
+  processed_path: "data/processed/"
+  
+  features:
+    numerical: 
+      - 'Duration_Days'
+      - 'Budget_Crores'
+      - 'Labor_Count'
+      - 'Material_Availability_Score'
+      - 'Weather_Risk_Score'
+      - 'Past_Delays_Count'
+      - 'Contractor_Experience_Years'
+      - 'Permit_Delay_Days'
+      - 'Equipment_Failure_Rate'
+      - 'Subcontractor_Count'
+      - 'Client_Changes_Count'
+      - 'Budget_Per_Labor'
+      - 'Duration_Budget_Ratio'
+      - 'Complexity_Score'
+    
+    categorical:
+      - 'Project_Type'
+      - 'Location_Complexity'
+    
+    target: 'Will_Delay'
+    
+    id_column: 'Project_ID'
+  
+  preprocessing:
+    missing_values_strategy: 'median'
+    outlier_threshold: 3.0
+    scaling_method: 'standard'
